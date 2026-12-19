@@ -1,5 +1,5 @@
 import { FormEvent, TouchEvent, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { registerOrLoginBackend, saveBackendToken } from "../../services/backend";
 import {
   changeCloudPassword,
@@ -68,9 +68,14 @@ function withTimeout<T>(promise: Promise<T>, milliseconds: number, message: stri
 }
 
 export function AccountEntryPage() {
-  // The local account marker is not proof of a valid cloud login. Always let
-  // AccountPage verify the persisted Supabase session first; a valid session
-  // restores automatically, while an expired/missing one stays on login.
+  // A completed local account is enough to open the app immediately. Supabase
+  // restores/refreshes its persisted session in the background; making the
+  // first screen wait for that network round-trip repeatedly exposed signed-in
+  // iOS PWA users to the login form even though their characters were present.
+  const localAccount = (localStorage.getItem("4ta:account-name") || "").trim();
+  if (localAccount && hasCompletedExistingAccount()) {
+    return <Navigate to="/home" replace />;
+  }
   return <AccountPage />;
 }
 
