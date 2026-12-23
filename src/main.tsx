@@ -5,10 +5,12 @@ import { App } from "./app/App";
 import { AppErrorBoundary } from "./app/AppErrorBoundary";
 import { getLocalStorageSafely } from "./services/safeStorage";
 import { installWebCryptoCompatibility } from "./utils/webCryptoCompat";
+import { initAnalytics } from "./services/analytics";
 import "./styles/global.css";
 import "./styles/conquestOverrides.css";
 
 installWebCryptoCompatibility();
+initAnalytics();
 
 const customAppIcon = getLocalStorageSafely("4ta:custom-app-icon");
 if (customAppIcon) {

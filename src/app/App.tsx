@@ -24,6 +24,7 @@ import { HeartHouseCastPage, HeartHouseDetailPage, HeartHouseGamePage, HeartHous
 import { ConquestCastPage, ConquestPlayPage, ConquestRoleSetupPage } from "../features/spaces/ConquestPages";
 import { TaPhonePage } from "../features/phone/TaPhonePage";
 import { WeatherPage } from "../features/weather/WeatherPage";
+import { AnalyticsDashboardPage } from "../features/analytics/AnalyticsDashboardPage";
 
 function LegacyAccountOnboardingGuard({ children }: { children: React.ReactNode }) {
   const account = (localStorage.getItem("4ta:account-name") || "").trim().toLocaleLowerCase();
@@ -56,6 +57,7 @@ export function App() {
       <Route path="/meeting/history/:sessionId" element={<MeetingHistoryDetailPage />} />
       <Route path="/travel" element={<TravelAppPage />} />
       <Route path="/weather" element={<WeatherPage />} />
+      <Route path="/analytics" element={<AnalyticsDashboardPage />} />
       <Route path="/travel/ticket/:ticketId" element={<TravelTicketPage />} />
       <Route path="/spaces" element={<SpacesPage />} />
       <Route path="/spaces/heart-house" element={<HeartHouseDetailPage />} />
